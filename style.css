@@ -1,0 +1,356 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#map {
+    width: 100%;
+    height: 100%;
+    background-color: #1a1a1a;
+}
+
+/* 상단 좌측 컨테이너 */
+#top-left-container {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 380px;
+}
+
+/* 공통 오버레이 스타일 (다크 테마) */
+.map-overlay {
+    background: rgba(30, 30, 30, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 18px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 제목/검색창 박스 */
+#title-box h1 {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #ffffff 0%, #a5a5a5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#title-box p {
+    font-size: 12px;
+    margin-top: 6px;
+    opacity: 0.6;
+}
+
+#search-box {
+    padding: 8px 15px;
+}
+
+/* 필터 박스 스타일 */
+#filter-box {
+    padding: 15px;
+}
+
+.filter-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #a29bfe;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+.filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.filter-group:last-child {
+    margin-bottom: 0;
+}
+
+.filter-item {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 13px;
+    color: #eee;
+    user-select: none;
+}
+
+.filter-item input {
+    display: none;
+}
+
+.chk-box {
+    width: 16px;
+    height: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    margin-right: 6px;
+    display: inline-block;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.filter-item input:checked+.chk-box {
+    background-color: #7950f2;
+    border-color: #7950f2;
+}
+
+.filter-item input:checked+.chk-box::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 11px;
+    color: white;
+}
+
+#branch-search {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 15px;
+    padding: 5px;
+    outline: none;
+}
+
+#branch-search::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+#search-results {
+    max-height: 250px;
+    overflow-y: auto;
+    margin-top: 8px;
+    display: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.search-item {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 14px;
+}
+
+.search-item:hover {
+    background: rgba(77, 171, 247, 0.2);
+    color: #4dabf7;
+}
+
+/* 범례 */
+#legend {
+    position: absolute;
+    bottom: 35px;
+    right: 25px;
+    min-width: 160px;
+    z-index: 10;
+    padding: 15px;
+}
+
+.legend-title {
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #4dabf7;
+    letter-spacing: 1px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.circle {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.lv1 {
+    background-color: #2ecc71;
+}
+
+.lv2 {
+    background-color: #3498db;
+}
+
+.lv3 {
+    background-color: #f1c40f;
+}
+
+.lv4 {
+    background-color: #e67e22;
+}
+
+.lv5 {
+    background-color: #e74c3c;
+}
+
+/* 학원 지점 라벨 */
+.branch-label {
+    background: rgba(30, 30, 30, 0.9);
+    color: #4dabf7;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid rgba(77, 171, 247, 0.4);
+    white-space: nowrap;
+    transform: translateY(-5px);
+}
+
+/* 학교 항시 표시 배지 (진한 보라색 테마) */
+.school-badge {
+    background: rgba(26, 27, 30, 0.95);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid #7950f2;
+    /* 진한 보라색 테두리 */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transform: translateY(-10px);
+    backdrop-filter: blur(5px);
+}
+
+.badge-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.badge-name {
+    color: #eee;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.badge-count {
+    color: #a29bfe;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* 학교 상세 정보 오버레이 (클릭 시) */
+.school-overlay {
+    background: rgba(25, 25, 25, 0.98);
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #7950f2;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    min-width: 280px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+.school-overlay strong {
+    font-size: 17px;
+    color: #a29bfe;
+    display: block;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.student-stats-row.horizontal {
+    display: flex;
+    justify-content: space-between;
+}
+
+.stat-item {
+    flex: 1;
+    text-align: center;
+}
+
+.stat-item.border {
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-item span {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.stat-item p {
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.stat-item.total p {
+    color: #51cf66;
+    font-size: 18px;
+}
+
+.stat-item.total span {
+    color: #51cf66;
+    opacity: 0.8;
+}
+
+/* 반경 3km 학생 수 합계 라벨 (진한 보라색 테마) */
+.radius-summary-label {
+    background: linear-gradient(135deg, #1a1b1e 0%, #2c2e33 100%);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 14px;
+    border: 2px solid #7950f2;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    animation: fadeInRadius 0.3s ease-out;
+    z-index: 100;
+}
+
+.rs-title {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 500;
+}
+
+.rs-count {
+    font-size: 20px;
+    font-weight: 900;
+    color: #a29bfe;
+    text-shadow: 0 0 10px rgba(121, 80, 242, 0.3);
+}
+
+@keyframes fadeInRadius {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

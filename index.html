@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전국 학교 및 학원가 정보</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 좌상단: 제목 및 검색창 -->
+    <div id="top-left-container">
+        <div id="title-box" class="map-overlay">
+            <h1>전국 학교 및 학원가 정보</h1>
+            <p>데이터 기준: 2026년 1월 | 클릭 시 반경 표시 (1/3/5km)</p>
+        </div>
+
+        <div id="search-box" class="map-overlay">
+            <input type="text" id="branch-search" placeholder="지점명을 입력하세요 (예: 에이닷)" autocomplete="off">
+            <div id="search-results"></div>
+        </div>
+
+        <!-- 학교 표시 필터 추가 -->
+        <div id="filter-box" class="map-overlay">
+            <div class="filter-title">학교 표시 필터</div>
+            <div class="filter-group">
+                <label class="filter-item">
+                    <input type="checkbox" id="filter-all" checked>
+                    <span class="chk-box"></span> 전체
+                </label>
+                <label class="filter-item">
+                    <input type="checkbox" class="school-filter" value="중학교" checked>
+                    <span class="chk-box"></span> 중학교
+                </label>
+            </div>
+            <div class="filter-group">
+                <label class="filter-item">
+                    <input type="checkbox" class="school-filter" value="일반고등학교" checked>
+                    <span class="chk-box"></span> 일반고
+                </label>
+                <label class="filter-item">
+                    <input type="checkbox" class="school-filter" value="자율고등학교" checked>
+                    <span class="chk-box"></span> 자율고
+                </label>
+                <label class="filter-item">
+                    <input type="checkbox" class="school-filter" value="특수목적고등학교" checked>
+                    <span class="chk-box"></span> 특목고
+                </label>
+                <label class="filter-item">
+                    <input type="checkbox" class="school-filter" value="특성화고등학교" checked>
+                    <span class="chk-box"></span> 특성화고
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- 우항단: 학원 밀집도 범례 -->
+    <div id="legend" class="map-overlay">
+        <div class="legend-title">학원 밀집도 기준</div>
+        <div class="legend-item"><span class="circle lv1"></span> 1 ~ 25개</div>
+        <div class="legend-item"><span class="circle lv2"></span> 26 ~ 50개</div>
+        <div class="legend-item"><span class="circle lv3"></span> 51 ~ 75개</div>
+        <div class="legend-item"><span class="circle lv4"></span> 76 ~ 100개</div>
+        <div class="legend-item"><span class="circle lv5"></span> 101개 이상</div>
+    </div>
+
+    <!-- 지도 컨테이너 -->
+    <div id="map"></div>
+
+    <!-- 카카오 맵 SDK (비동기 로드) -->
+    <script type="text/javascript"
+        src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=c08fd7fda8008c95f27b7733085746f5&libraries=clusterer&autoload=false"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
